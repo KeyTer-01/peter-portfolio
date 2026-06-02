@@ -6,6 +6,7 @@ import ExperienceSection from "../components/ExperienceSection";
 // import ProjectsSection from "../components/ProjectsSection";
 import ContactSection from "../components/ContactSection";
 import bgImage from "../assets/images/tech-bg.jpg";
+import StackSection from "../components/StackSection";
 
 const Index = () => {
   return (
@@ -55,7 +56,9 @@ const Index = () => {
             <Flex flexDirection={"column"} px={[8, "100px"]}>
               <ExperienceSection />
               {/* <ProjectsSection /> */}
+              <StackSection/>
               <ContactSection />
+              
             </Flex>
           </VStack>
         </Box>
@@ -64,7 +67,7 @@ const Index = () => {
         <Box py={8} mt={20} borderTop="1px" borderColor="whiteAlpha.200">
           <Container maxW="6xl">
             <Text textAlign="center" color="whiteAlpha.600" fontSize="sm">
-              © 2025 Peter Babalola. Built with React & Chakra UI.
+              © 2026 Peter Babalola. Built with React & Chakra UI.
             </Text>
           </Container>
         </Box>

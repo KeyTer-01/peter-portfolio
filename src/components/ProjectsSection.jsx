@@ -1,291 +1,269 @@
-import {
-  Box,
-  Text,
-  VStack,
-  HStack,
-  Heading,
-  SimpleGrid,
-  Card,
-  CardBody,
-  Badge,
-  Icon,
-  Link,
-  Image,
-  Button,
-} from "@chakra-ui/react";
+import { Box, Text, VStack, HStack, Flex, Grid, SimpleGrid, Link } from "@chakra-ui/react";
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Folder } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 
 const MotionBox = motion.create(Box);
-const MotionCard = motion.create(Card);
 
 const ProjectsSection = () => {
-  const projects = [
+  const featured = [
     {
-      title: "E-Commerce Platform",
+      index: "01",
+      title: "Project Title",
+      tag: "Fintech · Web App",
       description:
-        "A full-stack e-commerce platform built with React and Node.js, featuring user authentication, payment processing, and inventory management.",
-      image:
-        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
-      technologies: ["React", "Node.js", "MongoDB", "Stripe", "JWT"],
+        "Replace this with a real project. Describe what problem it solved, who uses it, and what your specific engineering contribution was. Aim for outcome-driven language.",
+      role: "Lead Frontend Engineer",
+      impact: "X,XXX+ users",
+      technologies: ["React", "TypeScript", "Next.js", "Chakra UI"],
       github: "https://github.com",
       live: "https://example.com",
-      featured: true,
     },
     {
-      title: "Task Management App",
+      index: "02",
+      title: "Project Title",
+      tag: "Government · Platform",
       description:
-        "A collaborative task management application with real-time updates, drag-and-drop functionality, and team collaboration features.",
-      image:
-        "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop",
-      technologies: ["React", "TypeScript", "Firebase", "Material-UI"],
+        "Replace with a real project. What was the scale? What were the technical challenges? What would have gone wrong without your contribution?",
+      role: "Frontend Engineer",
+      impact: "Shipped to production",
+      technologies: ["React", "Redux", "Material UI", "REST API"],
       github: "https://github.com",
       live: "https://example.com",
-      featured: true,
-    },
-    {
-      title: "Weather Dashboard",
-      description:
-        "A responsive weather dashboard that displays current weather conditions and forecasts for multiple cities using external APIs.",
-      image:
-        "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=600&h=400&fit=crop",
-      technologies: ["JavaScript", "CSS3", "Weather API", "Chart.js"],
-      github: "https://github.com",
-      live: "https://example.com",
-      featured: false,
-    },
-    {
-      title: "Portfolio Website",
-      description:
-        "A personal portfolio website showcasing projects and skills with modern animations and responsive design.",
-      technologies: ["React", "Framer Motion", "Chakra UI"],
-      github: "https://github.com",
-      live: "https://example.com",
-      featured: false,
-    },
-    {
-      title: "Blog Platform",
-      description:
-        "A modern blog platform with markdown support, user authentication, and content management system.",
-      technologies: ["Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
-      github: "https://github.com",
-      live: "https://example.com",
-      featured: false,
-    },
-    {
-      title: "Chat Application",
-      description:
-        "Real-time chat application with rooms, private messaging, and emoji support using WebSocket technology.",
-      technologies: ["Socket.io", "Express", "React", "MongoDB"],
-      github: "https://github.com",
-      live: "https://example.com",
-      featured: false,
     },
   ];
 
-  const featuredProjects = projects.filter((p) => p.featured);
-  const otherProjects = projects.filter((p) => !p.featured);
+  const others = [
+    {
+      title: "Project Name",
+      description: "Short description of what this does and what you built.",
+      technologies: ["React Native", "Expo"],
+      github: "https://github.com",
+    },
+    {
+      title: "Project Name",
+      description: "Short description of what this does and what you built.",
+      technologies: ["Next.js", "OpenAI API"],
+      github: "https://github.com",
+    },
+    {
+      title: "Project Name",
+      description: "Short description of what this does and what you built.",
+      technologies: ["Python", "FastAPI"],
+      github: "https://github.com",
+    },
+  ];
 
   return (
-    <MotionBox
+    <Box
       id="projects"
-      py={20}
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
+      pl={{ base: 6, md: "100px" }}
+      pr={{ base: 6, md: "60px" }}
+      py={24}
+      position="relative"
     >
-      <VStack spacing={16} align="flex-start">
-        <Heading size="xl" color="white" fontWeight="bold">
-          Some Things I&apos;ve Built
-        </Heading>
+      {/* Section label */}
+      <Flex alignItems="center" gap={3} mb={16}>
+        <Text fontFamily="'DM Mono', monospace" fontSize="10px" color="#C8FF00" letterSpacing="0.2em">
+          05
+        </Text>
+        <Box w="30px" h="1px" bg="#C8FF00" opacity={0.4} />
+        <Text fontFamily="'DM Mono', monospace" fontSize="10px" color="#444" letterSpacing="0.2em">
+          PROJECTS
+        </Text>
+      </Flex>
 
-        {/* Featured Projects */}
-        <VStack spacing={12} w="full">
-          {featuredProjects.map((project, index) => (
-            <MotionCard
-              key={index}
-              w="full"
-              bg="whiteAlpha.50"
-              border="1px"
-              borderColor="whiteAlpha.200"
-              _hover={{ borderColor: "purple.400", bg: "whiteAlpha.100" }}
-              transition="all 0.3s ease"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              //   transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <CardBody p={0}>
-                <SimpleGrid columns={{ base: 1, md: 2 }} spacing={0}>
-                  <Box position="relative" overflow="hidden">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      w="full"
-                      h="300px"
-                      objectFit="cover"
-                      filter="grayscale(100%)"
-                      _hover={{ filter: "none" }}
-                      transition="filter 0.3s ease"
-                    />
-                    <Box
-                      position="absolute"
-                      top="0"
-                      left="0"
-                      right="0"
-                      bottom="0"
-                      bg="purple.500"
-                      opacity="0.3"
-                      _hover={{ opacity: "0" }}
-                      transition="opacity 0.3s ease"
-                    />
-                  </Box>
-                  <VStack spacing={6} align="flex-start" p={8}>
-                    <VStack spacing={4} align="flex-start">
-                      <Text color="purple.400" fontSize="sm" fontWeight="500">
-                        Featured Project
-                      </Text>
-                      <Heading size="lg" color="white">
-                        {project.title}
-                      </Heading>
-                      <Text color="whiteAlpha.800" lineHeight="1.6">
-                        {project.description}
-                      </Text>
-                    </VStack>
+      <Flex justify="space-between" align="flex-end" mb={14} flexWrap="wrap" gap={6}>
+        <Text
+          fontFamily="'Fraunces', serif"
+          fontSize={{ base: "32px", md: "44px" }}
+          fontWeight="300"
+          lineHeight="1.1"
+          color="white"
+          letterSpacing="-0.01em"
+        >
+          Things I've{" "}
+          <Text as="span" fontStyle="italic" color="#8A9BAD">built.</Text>
+        </Text>
+        <Link
+          href="https://github.com/KeyTer-01"
+          isExternal
+          fontFamily="'DM Mono', monospace"
+          fontSize="11px"
+          color="#555"
+          letterSpacing="0.1em"
+          _hover={{ color: "#C8FF00" }}
+          display="flex"
+          alignItems="center"
+          gap={1}
+        >
+          VIEW GITHUB <ArrowUpRight size={12} />
+        </Link>
+      </Flex>
 
-                    <HStack spacing={2} flexWrap="wrap">
-                      {project.technologies.map((tech) => (
-                        <Badge
-                          key={tech}
-                          colorScheme="purple"
-                          variant="outline"
-                          px={2}
-                          py={1}
-                          fontSize="xs"
-                        >
-                          {tech}
-                        </Badge>
-                      ))}
-                    </HStack>
-
-                    <HStack spacing={4}>
-                      <Link href={project.github} isExternal>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          color="whiteAlpha.800"
-                          _hover={{ color: "purple.400" }}
-                        >
-                          <Icon as={Github} boxSize={5} />
-                        </Button>
-                      </Link>
-                      <Link href={project.live} isExternal>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          color="whiteAlpha.800"
-                          _hover={{ color: "purple.400" }}
-                        >
-                          <Icon as={ExternalLink} boxSize={5} />
-                        </Button>
-                      </Link>
-                    </HStack>
-                  </VStack>
-                </SimpleGrid>
-              </CardBody>
-            </MotionCard>
-          ))}
-        </VStack>
-
-        {/* Other Projects */}
-        <VStack spacing={8} w="full">
-          <Heading size="lg" color="white" alignSelf="center">
-            Other Noteworthy Projects
-          </Heading>
-
-          <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={6} w="full">
-            {otherProjects.map((project, index) => (
-              <MotionCard
-                key={index}
-                h="300px"
-                bg="whiteAlpha.50"
-                border="1px"
-                borderColor="whiteAlpha.200"
-                _hover={{
-                  borderColor: "purple.400",
-                  bg: "whiteAlpha.100",
-                  transform: "translateY(-5px)",
-                }}
-                transition="all 0.3s ease"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                // transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
+      {/* Featured projects */}
+      <VStack spacing={0} align="stretch" mb={16}>
+        {featured.map((proj, i) => (
+          <MotionBox
+            key={i}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: i * 0.1 }}
+            viewport={{ once: true }}
+            borderTop="1px solid #1E1E1E"
+            py={10}
+            _last={{ borderBottom: "1px solid #1E1E1E" }}
+            role="group"
+          >
+            <Grid templateColumns={{ base: "1fr", md: "80px 1fr auto" }} gap={{ base: 4, md: 10 }} alignItems="start">
+              {/* Index */}
+              <Text
+                fontFamily="'DM Mono', monospace"
+                fontSize="11px"
+                color="#333"
+                letterSpacing="0.1em"
+                pt={1}
               >
-                <CardBody
-                  p={6}
-                  display="flex"
-                  flexDirection="column"
-                  justify="space-between"
-                >
-                  <VStack spacing={4} align="flex-start" flex="1">
-                    <HStack justify="space-between" w="full">
-                      <Icon as={Folder} boxSize={8} color="purple.400" />
-                      <HStack spacing={2}>
-                        <Link href={project.github} isExternal>
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            color="whiteAlpha.700"
-                            _hover={{ color: "purple.400" }}
-                            p={0}
-                          >
-                            <Icon as={Github} boxSize={5} />
-                          </Button>
-                        </Link>
-                        <Link href={project.live} isExternal>
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            color="whiteAlpha.700"
-                            _hover={{ color: "purple.400" }}
-                            p={0}
-                          >
-                            <Icon as={ExternalLink} boxSize={5} />
-                          </Button>
-                        </Link>
-                      </HStack>
-                    </HStack>
+                {proj.index}
+              </Text>
 
-                    <Heading size="md" color="white">
-                      {project.title}
-                    </Heading>
+              {/* Content */}
+              <Box>
+                <Flex align="center" gap={3} mb={2}>
+                  <Text fontSize="20px" fontWeight="500" color="white">
+                    {proj.title}
+                  </Text>
+                  <Box
+                    fontFamily="'DM Mono', monospace"
+                    fontSize="9px"
+                    color="#555"
+                    border="1px solid #2A2A2A"
+                    borderRadius="2px"
+                    px={2}
+                    py="2px"
+                    letterSpacing="0.1em"
+                  >
+                    {proj.tag}
+                  </Box>
+                </Flex>
 
-                    <Text
-                      color="whiteAlpha.700"
-                      fontSize="sm"
-                      lineHeight="1.5"
-                      flex="1"
-                    >
-                      {project.description}
+                <Text fontSize="14px" color="#666" lineHeight="1.75" fontWeight="300" maxW="580px" mb={5}>
+                  {proj.description}
+                </Text>
+
+                <Flex gap={6} mb={5} flexWrap="wrap">
+                  <Box>
+                    <Text fontFamily="'DM Mono', monospace" fontSize="9px" color="#444" letterSpacing="0.15em" mb={1}>
+                      ROLE
                     </Text>
-                  </VStack>
+                    <Text fontSize="13px" color="#888">{proj.role}</Text>
+                  </Box>
+                  <Box>
+                    <Text fontFamily="'DM Mono', monospace" fontSize="9px" color="#444" letterSpacing="0.15em" mb={1}>
+                      IMPACT
+                    </Text>
+                    <Text fontSize="13px" color="#C8FF00">{proj.impact}</Text>
+                  </Box>
+                </Flex>
 
-                  <HStack spacing={2} flexWrap="wrap" mt={4}>
-                    {project.technologies.map((tech) => (
-                      <Text key={tech} color="whiteAlpha.600" fontSize="xs">
-                        {tech}
-                      </Text>
-                    ))}
-                  </HStack>
-                </CardBody>
-              </MotionCard>
-            ))}
-          </SimpleGrid>
-        </VStack>
+                <Flex gap={2} flexWrap="wrap">
+                  {proj.technologies.map((t) => (
+                    <Box
+                      key={t}
+                      fontFamily="'DM Mono', monospace"
+                      fontSize="10px"
+                      color="#555"
+                      border="1px solid #1E1E1E"
+                      borderRadius="3px"
+                      px={2}
+                      py="3px"
+                      letterSpacing="0.06em"
+                    >
+                      {t}
+                    </Box>
+                  ))}
+                </Flex>
+              </Box>
+
+              {/* Links */}
+              <Flex gap={3} pt={1}>
+                <Link href={proj.github} isExternal>
+                  <Box
+                    color="#444"
+                    _hover={{ color: "white" }}
+                    transition="color 0.2s"
+                  >
+                    <Github size={16} />
+                  </Box>
+                </Link>
+                <Link href={proj.live} isExternal>
+                  <Box
+                    color="#444"
+                    _hover={{ color: "#C8FF00" }}
+                    transition="color 0.2s"
+                  >
+                    <ArrowUpRight size={16} />
+                  </Box>
+                </Link>
+              </Flex>
+            </Grid>
+          </MotionBox>
+        ))}
       </VStack>
-    </MotionBox>
+
+      {/* Other projects */}
+      <Box mb={6}>
+        <Text
+          fontFamily="'DM Mono', monospace"
+          fontSize="10px"
+          color="#444"
+          letterSpacing="0.2em"
+          mb={8}
+        >
+          OTHER WORK
+        </Text>
+        <SimpleGrid columns={{ base: 1, md: 3 }} gap={4}>
+          {others.map((proj, i) => (
+            <MotionBox
+              key={i}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: i * 0.07 }}
+              viewport={{ once: true }}
+              border="1px solid #1A1A1A"
+              p={5}
+              bg="#0A0A0A"
+              _hover={{ borderColor: "#2A2A2A" }}
+              transition_all="border-color 0.2s"
+            >
+              <Flex justify="space-between" align="flex-start" mb={4}>
+                <Text fontSize="14px" fontWeight="500" color="#ccc">{proj.title}</Text>
+                <Link href={proj.github} isExternal>
+                  <Box color="#333" _hover={{ color: "white" }}>
+                    <Github size={14} />
+                  </Box>
+                </Link>
+              </Flex>
+              <Text fontSize="12px" color="#555" lineHeight="1.65" mb={5} fontWeight="300">
+                {proj.description}
+              </Text>
+              <Flex gap={2} flexWrap="wrap">
+                {proj.technologies.map((t) => (
+                  <Text
+                    key={t}
+                    fontFamily="'DM Mono', monospace"
+                    fontSize="10px"
+                    color="#444"
+                    letterSpacing="0.06em"
+                  >
+                    {t}
+                  </Text>
+                ))}
+              </Flex>
+            </MotionBox>
+          ))}
+        </SimpleGrid>
+      </Box>
+    </Box>
   );
 };
 

@@ -1,138 +1,192 @@
-import {
-  Box,
-  Text,
-  VStack,
-  Heading,
-  Button,
-  Icon,
-  Link,
-  SimpleGrid,
-  Card,
-  CardBody,
-} from "@chakra-ui/react";
+import { Box, Text, VStack, HStack, Flex, Link, Grid } from "@chakra-ui/react";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Github, Linkedin, ArrowUpRight } from "lucide-react";
 
 const MotionBox = motion.create(Box);
-const MotionCard = motion.create(Card);
 
 const ContactSection = () => {
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: "peterbabalola44@gmail.com",
-      href: "mailto:peterbabalola44@gmail.com",
-    },
-    {
-      icon: Phone,
-      label: "Phone",
-      value: "+234 907 769 8077",
-      href: "tel:+2349077698077",
-    },
-    {
-      icon: MapPin,
-      label: "Location",
-      value: "Lagos, Nigeria",
-      href: "#",
-    },
+  const links = [
+    { label: "GITHUB", href: "https://github.com/KeyTer-01", icon: <Github size={14} /> },
+    { label: "LINKEDIN", href: "https://www.linkedin.com/in/babalola-peter/", icon: <Linkedin size={14} /> },
+    { label: "EMAIL", href: "mailto:peterbabalola44@gmail.com", icon: <Mail size={14} /> },
   ];
 
   return (
-    <MotionBox
+    <Box
       id="contact"
-      py={20}
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
+      pl={{ base: 6, md: "100px" }}
+      pr={{ base: 6, md: "60px" }}
+      py={24}
+      position="relative"
+      minH="70vh"
+      display="flex"
+      alignItems="center"
     >
-      <VStack spacing={16} align="center" textAlign="center">
-        <VStack spacing={6}>
-          <Heading size="2xl" color="white" fontWeight="bold">
-            Get In Touch
-          </Heading>
-          <Text
-            color="whiteAlpha.700"
-            fontSize="lg"
-            maxW="600px"
-            lineHeight="1.6"
-          >
-            I&apos;m currently looking for new opportunities and my inbox is
-            always open. Whether you have a question or just want to say hi,
-            I&apos;ll try my best to get back to you!
+      {/* Big background text */}
+      <Box
+        position="absolute"
+        bottom={-4}
+        left={{ base: 0, md: "80px" }}
+        fontFamily="'Fraunces', serif"
+        fontSize={{ base: "80px", md: "160px" }}
+        fontWeight="300"
+        color="transparent"
+        WebkitTextStroke="1px rgba(255,255,255,0.03)"
+        lineHeight="1"
+        pointerEvents="none"
+        userSelect="none"
+        letterSpacing="-0.04em"
+      >
+        contact
+      </Box>
+
+      <Box w="full" position="relative" zIndex={1}>
+        {/* Section label */}
+        <Flex alignItems="center" gap={3} mb={16}>
+          <Text fontFamily="'DM Mono', monospace" fontSize="10px" color="#C8FF00" letterSpacing="0.2em">
+            06
           </Text>
-        </VStack>
+          <Box w="30px" h="1px" bg="#C8FF00" opacity={0.4} />
+          <Text fontFamily="'DM Mono', monospace" fontSize="10px" color="#444" letterSpacing="0.2em">
+            CONTACT
+          </Text>
+        </Flex>
 
-        <SimpleGrid
-          columns={{ base: 1, md: 3 }}
-          spacing={6}
-          w="full"
-          maxW="800px"
+        <Grid
+          templateColumns={{ base: "1fr", md: "1fr 1fr" }}
+          gap={{ base: 12, md: 20 }}
+          alignItems="end"
+          as="div"
         >
-          {contactInfo.map((info, index) => (
-            <MotionCard
-              key={index}
-              bg="whiteAlpha.50"
-              border="1px"
-              borderColor="whiteAlpha.200"
-              _hover={{ borderColor: "purple.400", bg: "whiteAlpha.100" }}
-              transition="all 0.3s ease"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              //   transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
+          <MotionBox
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            viewport={{ once: true }}
+          >
+            <Text
+              fontFamily="'Fraunces', serif"
+              fontSize={{ base: "36px", md: "56px" }}
+              fontWeight="300"
+              lineHeight="1.1"
+              color="white"
+              letterSpacing="-0.02em"
+              mb={6}
             >
-              <CardBody p={6} textAlign="center">
-                <VStack spacing={4}>
-                  <Icon as={info.icon} boxSize={8} color="purple.400" />
-                  <VStack spacing={2}>
-                    <Text color="white" fontWeight="600">
-                      {info.label}
-                    </Text>
+              Let's build
+              <br />
+              something{" "}
+              <Text as="span" fontStyle="italic" color="#8A9BAD">
+                great.
+              </Text>
+            </Text>
+
+            <Text fontSize="15px" color="#666" lineHeight="1.8" fontWeight="300" maxW="380px" mb={10}>
+              Open to senior frontend roles, full-stack projects, and AI-powered product collaborations.
+              Remote-first. Based in Lagos.
+            </Text>
+
+            <Link href="mailto:peterbabalola44@gmail.com">
+              <Flex
+                align="center"
+                gap={3}
+                display="inline-flex"
+                border="1px solid #2A2A2A"
+                borderRadius="4px"
+                px={6}
+                py={4}
+                _hover={{ borderColor: "#C8FF00", "& .arrow": { color: "#C8FF00" } }}
+                transition="all 0.2s"
+                role="group"
+              >
+                <Text fontFamily="'DM Mono', monospace" fontSize="12px" color="white" letterSpacing="0.12em">
+                  SAY HELLO
+                </Text>
+                <Box className="arrow" color="#444" transition="color 0.2s">
+                  <ArrowUpRight size={16} />
+                </Box>
+              </Flex>
+            </Link>
+          </MotionBox>
+
+          <MotionBox
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            viewport={{ once: true }}
+          >
+            <VStack align="flex-start" spacing={0}>
+              {/* Contact details */}
+              <Box borderTop="1px solid #1A1A1A" py={5} w="full">
+                <Text fontFamily="'DM Mono', monospace" fontSize="9px" color="#444" letterSpacing="0.15em" mb={2}>
+                  EMAIL
+                </Text>
+                <Link
+                  href="mailto:peterbabalola44@gmail.com"
+                  fontSize="14px"
+                  color="#888"
+                  _hover={{ color: "white" }}
+                  transition="color 0.2s"
+                >
+                  peterbabalola44@gmail.com
+                </Link>
+              </Box>
+
+              <Box borderTop="1px solid #1A1A1A" py={5} w="full">
+                <Text fontFamily="'DM Mono', monospace" fontSize="9px" color="#444" letterSpacing="0.15em" mb={2}>
+                  PHONE
+                </Text>
+                <Link
+                  href="tel:+2349077698077"
+                  fontSize="14px"
+                  color="#888"
+                  _hover={{ color: "white" }}
+                  transition="color 0.2s"
+                >
+                  +234 907 769 8077
+                </Link>
+              </Box>
+
+              <Box borderTop="1px solid #1A1A1A" py={5} w="full">
+                <Text fontFamily="'DM Mono', monospace" fontSize="9px" color="#444" letterSpacing="0.15em" mb={2}>
+                  LOCATION
+                </Text>
+                <Text fontSize="14px" color="#888">Lagos, Nigeria · Remote-friendly</Text>
+              </Box>
+
+              {/* Social links */}
+              <Box borderTop="1px solid #1A1A1A" pt={6} w="full">
+                <Flex gap={4}>
+                  {links.map((l) => (
                     <Link
-                      href={info.href}
-                      color="whiteAlpha.700"
-                      _hover={{ color: "purple.400" }}
-                      fontSize="sm"
+                      key={l.label}
+                      href={l.href}
+                      isExternal
+                      display="flex"
+                      alignItems="center"
+                      gap={2}
+                      fontFamily="'DM Mono', monospace"
+                      fontSize="10px"
+                      color="#444"
+                      letterSpacing="0.1em"
+                      _hover={{ color: "#C8FF00" }}
+                      transition="color 0.2s"
                     >
-                      {info.value}
+                      {l.icon}
+                      {l.label}
                     </Link>
-                  </VStack>
-                </VStack>
-              </CardBody>
-            </MotionCard>
-          ))}
-        </SimpleGrid>
-
-        <MotionBox
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          viewport={{ once: true }}
-        >
-          <Link href="mailto:peterbabalola44@gmail.com">
-            <Button
-              size="lg"
-              colorScheme="purple"
-              variant="outline"
-              leftIcon={<Send size={20} />}
-              _hover={{
-                bg: "purple.500",
-                borderColor: "purple.500",
-                color: "white",
-              }}
-              px={8}
-              py={6}
-              fontSize="lg"
-            >
-              Say Hello
-            </Button>
-          </Link>
-        </MotionBox>
-      </VStack>
-    </MotionBox>
+                  ))}
+                </Flex>
+              </Box>
+            </VStack>
+          </MotionBox>
+        </Grid>
+      </Box>
+    </Box>
   );
 };
+
+// Grid needs to be imported
+
 
 export default ContactSection;
