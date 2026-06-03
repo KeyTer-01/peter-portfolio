@@ -111,7 +111,7 @@ const AboutSection = () => {
           viewport={{ once: true }}
         >
           {/* Photo */}
-          <Box
+          {/* <Box
             position="relative"
             mb={10}
             w={{ base: "220px", md: "260px" }}
@@ -126,7 +126,6 @@ const AboutSection = () => {
               filter="grayscale(30%) contrast(1.1)"
               display="block"
             />
-            {/* Corner accent */}
             <Box
               position="absolute"
               bottom="-8px"
@@ -152,7 +151,7 @@ const AboutSection = () => {
             >
               LAGOS, NG
             </Box>
-          </Box>
+          </Box> */}
 
           {/* Skills grid */}
           <VStack align="flex-start" spacing={5}>
