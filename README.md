@@ -1,12 +1,35 @@
-# React + Vite
+# Peter Babalola — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Next.js (App Router) · TypeScript · Tailwind v4 · OGL (WebGL) · Lenis
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev          # http://localhost:3000
+npm run build && npm start
+npm run analyze      # bundle treemap
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Editing content
+All copy lives in `content/` (sourced from the CV): `site.ts` (bio, links, stats), `experience.ts`, `stack.ts`, `projects.ts`.
 
-## Expanding the ESLint configuration
+**Project images** are screenshots of the live sites in `assets/images/projects/` (`blacque.jpg`, `villastep.jpg`,
+`shine-mfb.jpg`, `logos-and-heart.jpg`). Replace a file with the same name to update it. Villastep's dashboard is behind a
+login, so its image is currently the login screen.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Themes & palettes
+Light and dark mode × five palettes (ember — default, cobalt, moss, plum, tide), each with a main, secondary and accent colour. Toggle in the nav; palette dots in the footer.
+`?theme=light|dark&palette=ember|cobalt|moss|plum|tide` override for testing. Tokens are generated and contrast-checked by
+`scripts/palettes.mjs`. See `CLAUDE.md` for the full design-system notes.
+
+## Effects (see `components/effects/`)
+| Effect | Where | Notes |
+|---|---|---|
+| Glass shatter | `GlassShatterIntro` + `lib/fracture.ts` | First visit per session. Pre-paint flag set by an inline script in `app/layout.tsx`. |
+| Expanding reveal | `.rv-*` keyframes in `globals.css` | Pure CSS. Held while the glass is up. |
+| Shrinking hero | `HeroStage` | Scroll → one CSS variable (`--p`). |
+| Pond ripple | `RippleLayer` → `gl/ripple.ts` | Currently unmounted (kept for later). |
+| Silk | `SilkLayer` → `gl/silk.ts` | Half-res, ~30fps, paused off-screen. |
+| Image accordion | `components/projects/ImageAccordion.tsx` | Keyboard accessible. |
+
+WebGL only loads after idle + near-viewport, and never with `prefers-reduced-motion`, Save-Data or low-end devices (`lib/capability.ts`).
+Every effect has a static CSS fallback.

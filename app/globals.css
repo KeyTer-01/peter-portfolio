@@ -1,0 +1,433 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   Design tokens
+   - Palette tokens (--bg, --fg, --main, --secondary, --accent …) are generated per palette × theme below.
+     They are contrast-checked (≥ 4.7:1 for every text colour on --bg and --surface).
+   - Tailwind utilities (bg-bg, text-muted, border-line, text-main …) read them via @theme inline,
+     so a theme / palette switch is just an attribute change on <html>.
+   ===================================================================== */
+@theme inline {
+  --font-serif: var(--font-instrument-serif), "Times New Roman", serif; /* display */
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-main: var(--main);
+  --color-on-main: var(--on-main);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-cat-1: var(--cat-1);
+  --color-cat-2: var(--cat-2);
+  --color-cat-3: var(--cat-3);
+  --color-cat-4: var(--cat-4);
+  --color-cat-5: var(--cat-5);
+  --color-cat-6: var(--cat-6);
+}
+
+@theme {
+  /* text that sits on photos is always light, whatever the page theme */
+  --color-on-image: #f6f1e9;
+  --color-on-image-muted: #cfc8bc;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Type scale (display serif for headings, sans for body, mono for labels) ---------- */
+@utility t-display { font-family: var(--font-serif); font-weight: 400; font-size: clamp(3.25rem, 6.4vw, 6rem); line-height: 0.98; letter-spacing: -0.02em; } /* hero name: 52 → 96px */
+@utility t-h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.25rem, 4.4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em; } /* contact / 404: 36 → 56px */
+@utility t-h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.1; letter-spacing: -0.01em; } /* section titles: 32 → 44px */
+@utility t-stat { font-family: var(--font-serif); font-weight: 400; font-size: 2.5rem; line-height: 1; letter-spacing: -0.01em; }
+@utility t-lead { font-family: var(--font-sans); font-weight: 300; font-size: clamp(1rem, 1.4vw, 1.0625rem); line-height: 1.7; }
+@utility t-title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.15; letter-spacing: -0.005em; }
+@utility t-body { font-size: 0.9375rem; line-height: 1.75; }
+@utility t-small { font-size: 0.8125rem; line-height: 1.65; }
+@utility eyebrow { font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1.4; letter-spacing: 0.18em; text-transform: uppercase; }
+
+@utility pad-x {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  @media (min-width: 768px) {
+    padding-left: 40px;
+    padding-right: 60px;
+  }
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: auto;
+}
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--main);
+  color: var(--on-main);
+}
+
+:focus-visible {
+  outline: 2px solid var(--main);
+  outline-offset: 3px;
+}
+
+/* Theme / palette switch: ease colours for a moment (class is added by lib/theme.ts, never on load) */
+html.theming *,
+html.theming *::before,
+html.theming *::after {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    fill 0.45s ease,
+    stroke 0.45s ease !important;
+}
+
+/* =====================================================================
+   Generated palettes — scripts/palettes.mjs output (ember is the default)
+   ===================================================================== */
+
+html[data-palette="ember"][data-theme="dark"],
+:root {
+  --bg: #0f0d0b;
+  --surface: #171411;
+  --line: #27221c;
+  --line-2: #352e26;
+  --fg: #f4eee4;
+  --muted: #b2ada5;
+  --subtle: #86827c;
+  --main: #f7673b;
+  --on-main: #0f0d0b;
+  --secondary: #d5b990;
+  --accent: #47d1bf;
+  --cat-1: #e28a6f;
+  --cat-2: #6fe2d2;
+  --cat-3: #e2e06f;
+  --cat-4: #6f9be2;
+  --cat-5: #6fe2c3;
+  --cat-6: #e26fb8;
+}
+html[data-palette="ember"][data-theme="light"] {
+  --bg: #f5f0e6;
+  --surface: #ece6da;
+  --line: #ddd4c4;
+  --line-2: #c9beaa;
+  --fg: #17130e;
+  --muted: #46413b;
+  --subtle: #67635c;
+  --main: #b6330c;
+  --on-main: #ffffff;
+  --secondary: #84592e;
+  --accent: #147164;
+  --cat-1: #a94223;
+  --cat-2: #176e62;
+  --cat-3: #666415;
+  --cat-4: #245bb2;
+  --cat-5: #17725a;
+  --cat-6: #b2247e;
+}
+html[data-palette="cobalt"][data-theme="dark"] {
+  --bg: #0a0c12;
+  --surface: #10131c;
+  --line: #1d2230;
+  --line-2: #2a3043;
+  --fg: #eceef6;
+  --muted: #a8aab2;
+  --subtle: #808289;
+  --main: #708dff;
+  --on-main: #0a0c12;
+  --secondary: #a2bbcd;
+  --accent: #fa9842;
+  --cat-1: #6f86e2;
+  --cat-2: #e2a46f;
+  --cat-3: #ae6fe2;
+  --cat-4: #c9e26f;
+  --cat-5: #e2916f;
+  --cat-6: #6fe2de;
+}
+html[data-palette="cobalt"][data-theme="light"] {
+  --bg: #f3f5fa;
+  --surface: #e9edf5;
+  --line: #d7deeb;
+  --line-2: #bfc9dc;
+  --fg: #0e1220;
+  --muted: #434652;
+  --subtle: #656873;
+  --main: #1c44e3;
+  --on-main: #ffffff;
+  --secondary: #445c7e;
+  --accent: #aa4909;
+  --cat-1: #2441b2;
+  --cat-2: #a15421;
+  --cat-3: #7224b2;
+  --cat-4: #616e17;
+  --cat-5: #a94b23;
+  --cat-6: #177269;
+}
+html[data-palette="moss"][data-theme="dark"] {
+  --bg: #0a0f0c;
+  --surface: #101611;
+  --line: #1c261f;
+  --line-2: #293629;
+  --fg: #e9f0e6;
+  --muted: #a8afa7;
+  --subtle: #7e847d;
+  --main: #5ae2a3;
+  --on-main: #0a0f0c;
+  --secondary: #acc5a0;
+  --accent: #f2a65a;
+  --cat-1: #6fe2ac;
+  --cat-2: #e2a86f;
+  --cat-3: #6fc1e2;
+  --cat-4: #c5e26f;
+  --cat-5: #e26fde;
+  --cat-6: #6fe2e2;
+}
+html[data-palette="moss"][data-theme="light"] {
+  --bg: #f1f4ec;
+  --surface: #e6ebdd;
+  --line: #d3dcc6;
+  --line-2: #bcc8ab;
+  --fg: #101a12;
+  --muted: #3d463e;
+  --subtle: #616860;
+  --main: #0d7343;
+  --on-main: #ffffff;
+  --secondary: #506c42;
+  --accent: #9c4f0d;
+  --cat-1: #177248;
+  --cat-2: #94551e;
+  --cat-3: #1d6c8c;
+  --cat-4: #586a16;
+  --cat-5: #ae24a9;
+  --cat-6: #17726f;
+}
+html[data-palette="plum"][data-theme="dark"] {
+  --bg: #0e0a12;
+  --surface: #15101b;
+  --line: #241c2d;
+  --line-2: #332741;
+  --fg: #f1ecf6;
+  --muted: #ada8b2;
+  --subtle: #848089;
+  --main: #b377f8;
+  --on-main: #0e0a12;
+  --secondary: #cca4cc;
+  --accent: #baeb47;
+  --cat-1: #a46fe2;
+  --cat-2: #bfe26f;
+  --cat-3: #e26fc9;
+  --cat-4: #6fe275;
+  --cat-5: #e2de6f;
+  --cat-6: #6f86e2;
+}
+html[data-palette="plum"][data-theme="light"] {
+  --bg: #f6f2f8;
+  --surface: #ece6f0;
+  --line: #ddd3e4;
+  --line-2: #c8bad3;
+  --fg: #170f1e;
+  --muted: #48414e;
+  --subtle: #6a636f;
+  --main: #7a26d9;
+  --on-main: #ffffff;
+  --secondary: #774d80;
+  --accent: #546d09;
+  --cat-1: #6624b2;
+  --cat-2: #556a16;
+  --cat-3: #b22493;
+  --cat-4: #177217;
+  --cat-5: #6a6716;
+  --cat-6: #2448b2;
+}
+html[data-palette="tide"][data-theme="dark"] {
+  --bg: #080d0e;
+  --surface: #0e1516;
+  --line: #1a2527;
+  --line-2: #263538;
+  --fg: #e8f1f0;
+  --muted: #a5adac;
+  --subtle: #7c8484;
+  --main: #36e2d7;
+  --on-main: #080d0e;
+  --secondary: #a6bec9;
+  --accent: #f77864;
+  --cat-1: #6fe2da;
+  --cat-2: #e27e6f;
+  --cat-3: #6f93e2;
+  --cat-4: #e2d46f;
+  --cat-5: #e26fb0;
+  --cat-6: #6fe2b8;
+}
+html[data-palette="tide"][data-theme="light"] {
+  --bg: #eff5f4;
+  --surface: #e2ecea;
+  --line: #cfdedb;
+  --line-2: #b6cbc7;
+  --fg: #0c1718;
+  --muted: #3c4646;
+  --subtle: #5e6767;
+  --main: #09716a;
+  --on-main: #ffffff;
+  --secondary: #3d5f71;
+  --accent: #c12c15;
+  --cat-1: #17726c;
+  --cat-2: #b23724;
+  --cat-3: #2451b2;
+  --cat-4: #6e6417;
+  --cat-5: #b22475;
+  --cat-6: #177251;
+}
+
+/* ---------- Theme-level values derived from the palette (work for every palette) ---------- */
+html {
+  --outline: color-mix(in srgb, var(--fg) 9%, transparent);
+  --hover-wash: color-mix(in srgb, var(--main) 8%, transparent);
+  --sheet-shadow: 0 -30px 80px rgb(0 0 0 / 0.55);
+  --dim-max: 0.55;
+}
+html[data-theme="light"] {
+  --sheet-shadow: 0 -30px 80px rgb(40 25 10 / 0.09);
+  --dim-max: 0.32;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Subtle film grain without an image request */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hero stage only on roomy viewports; small/landscape screens get a normal flow */
+@custom-variant stage (@media (min-width: 768px) and (min-height: 640px));
+
+/* ---------- Reveal choreography (pure CSS, zero JS) ---------- */
+@keyframes rv-rise { from { transform: translateY(108%); } to { transform: none; } }
+@keyframes rv-fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* Cover with a window that opens from the centre: outer rect + inner rect, even-odd, same vertex count both ends */
+@keyframes rv-cover {
+  from { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 0 0); }
+  to { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 0 0); }
+}
+@keyframes rv-zoom { from { transform: scale(1.3); } to { transform: scale(1); } }
+
+.rv {
+  animation-duration: 1s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  animation-delay: var(--d, 0ms);
+}
+.rv-rise { animation-name: rv-rise; }
+.rv-fade { animation-name: rv-fade; animation-duration: 0.8s; }
+.rv-cover { animation-name: rv-cover; animation-duration: 1s; }
+.rv-zoom { animation-name: rv-zoom; animation-duration: 1.6s; }
+/* While the intro (glass shatter) is running, hold everything at frame 0 */
+/* (.rv-free = the LCP content: headline + portrait play under the frosted glass, never held) */
+html[data-intro="hold"] .rv:not(.rv-free) { animation-play-state: paused; }
+
+/* ---------- Shrinking hero (driven by --p, 0 → 1, set in HeroStage) ---------- */
+.hero-stage {
+  --p: 0;
+  transform-origin: 50% 35%;
+  transform: scale(calc(1 - var(--p) * 0.12));
+  border-radius: calc(var(--p) * 28px);
+  will-change: transform;
+}
+.hero-stage[data-done="true"] { visibility: hidden; } /* fully covered: skip paint + tab order */
+.hero-content { transform: translate3d(0, calc(var(--p) * -56px), 0); }
+.hero-dim { opacity: calc(var(--p) * var(--dim-max)); }
+
+/* ---------- Glass shatter intro ---------- */
+.intro-veil { display: none; }
+html[data-intro="hold"] .intro-veil { display: block; }
+html[data-shards] .intro-veil { display: none; }
+
+.intro-veil,
+.glass-shard {
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--fg) 12%, transparent), color-mix(in srgb, var(--fg) 3%, transparent) 60%),
+    color-mix(in srgb, var(--bg) 42%, transparent);
+}
+.intro-veil { position: fixed; inset: 0; z-index: 3000; pointer-events: none; }
+
+.glass-root { position: fixed; inset: 0; z-index: 3000; pointer-events: none; overflow: hidden; perspective: 1400px; }
+.glass-shard {
+  position: absolute;
+  will-change: transform, opacity;
+  transition:
+    transform 1.25s cubic-bezier(0.3, 0.05, 0.25, 1),
+    opacity 1.05s ease-in;
+}
+.glass-shard.lite { backdrop-filter: none; -webkit-backdrop-filter: none; background: color-mix(in srgb, var(--surface) 88%, transparent); }
+
+/* "PB / Peter Babalola" engraved into the glass; the same markup lives inside every shard */
+.glass-etch,
+.intro-veil .glass-etch { position: absolute; display: grid; place-content: center; justify-items: center; gap: 14px; }
+.glass-etch span {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(88px, 16vw, 200px);
+  line-height: 1;
+  color: color-mix(in srgb, var(--fg) 8%, transparent);
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--fg) 22%, transparent), 0 -1px 0 color-mix(in srgb, var(--bg) 60%, transparent);
+}
+.glass-etch small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--fg) 34%, transparent);
+}
+.intro-veil .glass-etch { inset: 0; }
+
+.glass-cracks { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.2s ease-out 0.12s; }
+.glass-cracks polygon { fill: none; stroke: color-mix(in srgb, var(--fg) 75%, transparent); stroke-width: 1; }
+.glass-cracks.on { animation: crack-flash 0.45s ease-out forwards; }
+@keyframes crack-flash { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------- Small reusable bits ---------- */
+/* Link with an underline that draws in from the left */
+.u-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat; transition: background-size 0.5s var(--ease-out-expo), color 0.2s; }
+.u-link:hover, .u-link:focus-visible { background-size: 100% 1px; }
+/* Theme toggle icons: pure CSS so server + client markup match */
+html[data-theme="dark"] .ti-moon { display: none; }
+html[data-theme="light"] .ti-sun { display: none; }
