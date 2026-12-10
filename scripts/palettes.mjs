@@ -39,7 +39,19 @@ function step(fg, bg, bgs, min) {
 //   secondary → supporting: italic emphasis words, role/eyebrow labels
 //   accent    → small pops: full stops, status dot, offset frame, hover details
 // Lightness is only a starting point; each colour is nudged until it passes contrast on --bg and --surface.
+// A colour can also be an exact "#rrggbb" (client-supplied brand colour): it is used untouched and must pass as is.
+// `block` = optional large decorative fill (never behind body text); defaults to `main`.
 const P = {
+  wine: {
+    note: "#790B13 & #FFF0DC — wine and cream. Dark theme is the wine itself.",
+    dark: { bg: "#790b13", surface: "#6d0a11", line: "#8f2a30", line2: "#a4474a", fg: "#fff0dc", block: "#fff0dc", main: "#fff0dc", secondary: [30, 75, 0.75], accent: [42, 90, 0.62] },
+    light: { bg: "#fff0dc", surface: "#f8e5cc", line: "#ecd4b6", line2: "#d9b895", fg: "#2a0507", block: "#790b13", main: "#790b13", secondary: [14, 65, 0.4], accent: [32, 80, 0.36] },
+  },
+  sage: {
+    note: "#E5E8CE & #789575 — pale lichen and sage. Light theme text uses deeper shades of the sage.",
+    dark: { bg: "#131912", surface: "#192118", line: "#273226", line2: "#394836", fg: "#e5e8ce", block: "#789575", main: "#789575", secondary: [66, 36, 0.72], accent: [32, 55, 0.66] },
+    light: { bg: "#e5e8ce", surface: "#dbdfc1", line: "#c8cfae", line2: "#a9b693", fg: "#17200f", block: "#789575", main: [114, 22, 0.36], secondary: [80, 30, 0.3], accent: [24, 55, 0.4] },
+  },
   ember: {
     note: "Vermilion · sand · teal — warm paper & ink, with a cool teal spark.",
     dark: { bg: "#0f0d0b", surface: "#171411", line: "#27221c", line2: "#352e26", fg: "#f4eee4", main: [14, 92, 0.6], secondary: [36, 45, 0.7], accent: [172, 60, 0.55] },
@@ -77,17 +89,23 @@ for (const [name, p] of Object.entries(P)) {
     const bgs = [m.bg, m.surface];
     const muted = step(m.fg, m.bg, bgs, 8);
     const subtle = step(m.fg, m.bg, bgs, MIN);
-    const fitC = ([h, sat, l]) => fit(h, sat, l, dir, bgs);
+    const fitC = (c) => {
+      if (typeof c !== "string") return fit(...c.slice(0, 2), c[2], dir, bgs);
+      if (!bgs.every((b) => cr(c, b) >= MIN)) throw new Error(`${name}/${mode}: ${c} fails contrast`);
+      return c;
+    };
     const main = fitC(m.main);
     const secondary = fitC(m.secondary);
     const accent = fitC(m.accent);
     const onMain = cr(m.bg, main) >= cr("#ffffff", main) ? m.bg : "#ffffff";
     // stack-card category colours: hues spread around the three brand hues
-    const hs = [m.main[0], m.accent[0], m.main[0] + 45, m.accent[0] + 45, m.main[0] + 150, m.accent[0] + 150].map((h) => ((h % 360) + 360) % 360);
+    const hue = (c, fallback) => (typeof c === "string" ? fallback : c[0]);
+    const mh = hue(m.main, name === "sage" ? 114 : 357);
+    const hs = [mh, m.accent[0], mh + 45, m.accent[0] + 45, mh + 150, m.accent[0] + 150].map((h) => ((h % 360) + 360) % 360);
     const cats = hs.map((h) => fit(h, 66, mode === "dark" ? 0.66 : 0.42, dir, bgs));
     out[`${name}/${mode}`] = { bg: m.bg, surface: m.surface, fg: m.fg, muted, subtle, main, secondary, accent, cats };
 
-    const sel = `html[data-palette="${name}"][data-theme="${mode}"]${name === "ember" && mode === "dark" ? ",\n:root" : ""}`;
+    const sel = `html[data-palette="${name}"][data-theme="${mode}"]${name === "tide" && mode === "dark" ? ",\n:root" : ""}`;
     css += `${sel} {
   --bg: ${m.bg};
   --surface: ${m.surface};
@@ -100,7 +118,8 @@ for (const [name, p] of Object.entries(P)) {
   --on-main: ${onMain};
   --secondary: ${secondary};
   --accent: ${accent};
-${cats.map((c, i) => `  --cat-${i + 1}: ${c};`).join("\n")}
+${m.block ? `  --block: ${m.block};
+` : ""}${cats.map((c, i) => `  --cat-${i + 1}: ${c};`).join("\n")}
 }
 `;
     const row = (label, c) => `${label}:${c} (${cr(c, m.bg).toFixed(1)}/${cr(c, m.surface).toFixed(1)})`;

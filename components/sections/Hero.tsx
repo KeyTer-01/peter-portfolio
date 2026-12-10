@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import portrait from "@/assets/images/portrait.jpg";
+import cutout from "@/assets/images/portrait-cutout.png";
 import Typewriter from "@/components/ui/Typewriter";
 import { site } from "@/content/site";
 
@@ -40,7 +41,7 @@ export default function Hero() {
             <span className="sr-only">{site.name}</span>
             <span aria-hidden>
               <Line delay={200}>{site.first}</Line>
-              <Line delay={330} className="italic text-secondary">
+              <Line delay={330} className="text-secondary">
                 {site.last}
                 <span className="text-accent">.</span>
               </Line>
@@ -80,17 +81,15 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="flex justify-center md:justify-start">
-          <div className="relative w-[220px] shrink-0 sm:w-[240px] md:w-[260px]">
+        {/* Layout is picked by <html data-hero="box|arch|circle|split">, see "Hero image layouts" in globals.css. */}
+        <div className="hero-portrait flex justify-center md:justify-start">
+          <div className="portrait-box relative w-[220px] shrink-0 sm:w-[240px] md:w-[260px]">
             {/* Expanding reveal. The <img> always paints at full size (stable LCP); a cover layer opens from the centre on top of it. */}
             <div className="relative overflow-hidden">
               <div className="rv rv-free rv-zoom" style={d(0)}>
                 <Image
                   src={portrait}
                   alt={`Portrait of ${site.name}`}
-                  priority
-                  fetchPriority="high"
-                  decoding="sync" // small LCP image: decode during first paint instead of an extra async step
                   placeholder="blur"
                   sizes="(max-width: 768px) 240px, 260px"
                   className="block h-[260px] w-full object-cover object-top contrast-110 grayscale-[30%] md:h-[300px]"
@@ -99,6 +98,12 @@ export default function Hero() {
               <div aria-hidden className="rv rv-free rv-cover pointer-events-none absolute inset-0 z-[1] bg-bg" style={d(0)} />
             </div>
             <div aria-hidden className="rv rv-fade pointer-events-none absolute -bottom-2 -right-2 h-full w-full border border-accent opacity-50" style={d(1000)} />
+          </div>
+
+          {/* The default layout, so this is the LCP image: load it eagerly and animate position only (never from opacity 0). */}
+          <div className="portrait-cut rv rv-free rv-rise" style={d(100)}>
+            <span aria-hidden className="portrait-shape" />
+            <Image src={cutout} alt={`Portrait of ${site.name}`} loading="eager" fetchPriority="high" sizes="(max-width: 768px) 300px, 50vw" className="relative block h-auto w-full" />
           </div>
         </div>
       </div>

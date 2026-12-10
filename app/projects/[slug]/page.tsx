@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: Props) {
 
       <div className="grid max-w-6xl gap-14 md:grid-cols-[1fr_320px] md:gap-20">
         <div>
-          <p className="t-title text-fg">{project.summary}</p>
+          <p className="t-title font-sans! text-fg">{project.summary}</p>
           <ul className="mt-10 space-y-4">
             {project.highlights.map((h) => (
               <li key={h} className="t-body flex gap-4 text-muted">

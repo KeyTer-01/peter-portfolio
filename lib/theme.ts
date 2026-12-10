@@ -5,6 +5,8 @@ export type Theme = (typeof THEMES)[number];
 
 /** colors = [main, secondary, accent] (dark-theme values, for the switcher swatches) */
 export const PALETTES = [
+  { id: "wine", label: "Wine & cream", colors: ["#790b13", "#fff0dc", "#790b13"] },
+  { id: "sage", label: "Sage & lichen", colors: ["#789575", "#e5e8ce", "#789575"] },
   { id: "ember", label: "Ember", colors: ["#f7673b", "#d5b990", "#47d1bf"] },
   { id: "cobalt", label: "Cobalt", colors: ["#708dff", "#a2bbcd", "#fa9842"] },
   { id: "moss", label: "Moss", colors: ["#5ae2a3", "#acc5a0", "#f2a65a"] },
@@ -24,7 +26,7 @@ function ease() {
 
 export const currentTheme = (): Theme => (root().dataset.theme === "light" ? "light" : "dark");
 export const currentPalette = (): Palette =>
-  PALETTES.find((p) => p.id === root().dataset.palette)?.id ?? "ember";
+  PALETTES.find((p) => p.id === root().dataset.palette)?.id ?? "tide";
 
 export function setTheme(t: Theme) {
   ease();

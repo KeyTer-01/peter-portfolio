@@ -29,7 +29,7 @@ export default function Contact() {
 
         <a
           href={`mailto:${site.email}`}
-          className="u-link t-title mt-8 inline-block break-all pb-2 text-main"
+          className="u-link t-title font-sans! mt-8 inline-block break-all pb-2 text-main"
         >
           {site.email}
         </a>

@@ -94,7 +94,7 @@ export default function Nav() {
 
       {/* Mobile bar */}
       <header className="fixed inset-x-0 top-0 z-[1000] flex h-[52px] items-center justify-between border-b border-line bg-bg/90 px-5 backdrop-blur-md md:hidden">
-        <span className="font-serif text-xl italic text-main">PB</span>
+        <span className="font-serif text-lg font-bold text-main">PB</span>
         <div className="flex items-center">
         <ThemeToggle className="h-9 w-9" />
         <button

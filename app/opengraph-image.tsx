@@ -16,17 +16,17 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#0f0d0b",
+          background: "#080d0e",
           backgroundImage: "radial-gradient(circle at 80% 85%, rgba(247,103,59,0.22), transparent 55%)",
-          color: "#f4eee4",
+          color: "#e8f1f0",
         }}
       >
-        <div style={{ display: "flex", color: "#f7673b", fontSize: 24, letterSpacing: 6 }}>AVAILABLE FOR OPPORTUNITIES</div>
+        <div style={{ display: "flex", color: "#36e2d7", fontSize: 24, letterSpacing: 6 }}>AVAILABLE FOR OPPORTUNITIES</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 150, lineHeight: 1, fontWeight: 300 }}>Peter</div>
-          <div style={{ display: "flex", fontSize: 150, lineHeight: 1, fontStyle: "italic", color: "#d3b992" }}>Babalola.</div>
+          <div style={{ display: "flex", fontSize: 150, lineHeight: 1, fontStyle: "italic", color: "#a6bec9" }}>Babalola.</div>
         </div>
-        <div style={{ display: "flex", fontSize: 30, color: "#b2ada5" }}>{site.title} · React · Next.js · React Native</div>
+        <div style={{ display: "flex", fontSize: 30, color: "#a5adac" }}>{site.title} · React · Next.js · React Native</div>
       </div>
     ),
     size,

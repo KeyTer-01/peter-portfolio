@@ -8,8 +8,8 @@
      so a theme / palette switch is just an attribute change on <html>.
    ===================================================================== */
 @theme inline {
-  --font-serif: var(--font-instrument-serif), "Times New Roman", serif; /* display */
-  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+  --font-serif: var(--font-orbitron), system-ui, sans-serif; /* display (Orbitron; the `serif` name is historical) */
+  --font-sans: Arial, Helvetica, sans-serif; /* body */
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --color-bg: var(--bg);
@@ -39,12 +39,12 @@
 }
 
 /* ---------- Type scale (display serif for headings, sans for body, mono for labels) ---------- */
-@utility t-display { font-family: var(--font-serif); font-weight: 400; font-size: clamp(3.25rem, 6.4vw, 6rem); line-height: 0.98; letter-spacing: -0.02em; } /* hero name: 52 → 96px */
-@utility t-h1 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.25rem, 4.4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em; } /* contact / 404: 36 → 56px */
-@utility t-h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.1; letter-spacing: -0.01em; } /* section titles: 32 → 44px */
-@utility t-stat { font-family: var(--font-serif); font-weight: 400; font-size: 2.5rem; line-height: 1; letter-spacing: -0.01em; }
+@utility t-display { font-family: var(--font-serif); font-weight: 700; font-size: clamp(3.25rem, 6.4vw, 6rem); line-height: 0.98; letter-spacing: -0.02em; } /* hero name: 52 → 96px */
+@utility t-h1 { font-family: var(--font-serif); font-weight: 700; font-size: clamp(2.25rem, 4.4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em; } /* contact / 404: 36 → 56px */
+@utility t-h2 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.1; letter-spacing: -0.01em; } /* section titles: 32 → 44px */
+@utility t-stat { font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.875rem, 3.2vw, 2.5rem); line-height: 1; letter-spacing: -0.01em; }
 @utility t-lead { font-family: var(--font-sans); font-weight: 300; font-size: clamp(1rem, 1.4vw, 1.0625rem); line-height: 1.7; }
-@utility t-title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.15; letter-spacing: -0.005em; }
+@utility t-title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.15; letter-spacing: -0.005em; }
 @utility t-body { font-size: 0.9375rem; line-height: 1.75; }
 @utility t-small { font-size: 0.8125rem; line-height: 1.65; }
 @utility eyebrow { font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1.4; letter-spacing: 0.18em; text-transform: uppercase; }
@@ -64,6 +64,9 @@ html {
 }
 html[data-theme="dark"] { color-scheme: dark; }
 html[data-theme="light"] { color-scheme: light; }
+
+/* Orbitron has no italic: accent words in headings stay upright (colour marks them), never faux-slanted. */
+h1 em, h2 em { font-style: normal; }
 
 body {
   background: var(--bg);
@@ -99,8 +102,87 @@ html.theming *::after {
    Generated palettes — scripts/palettes.mjs output (ember is the default)
    ===================================================================== */
 
-html[data-palette="ember"][data-theme="dark"],
-:root {
+html[data-palette="wine"][data-theme="dark"] {
+  --bg: #790b13;
+  --surface: #6d0a11;
+  --line: #8f2a30;
+  --line-2: #a4474a;
+  --fg: #fff0dc;
+  --muted: #efd5c4;
+  --subtle: #cf9e94;
+  --main: #fff0dc;
+  --on-main: #790b13;
+  --secondary: #efbf8f;
+  --accent: #f5c147;
+  --block: #fff0dc;
+  --cat-1: #e89195;
+  --cat-2: #e2bf6f;
+  --cat-3: #e2bf6f;
+  --cat-4: #aee26f;
+  --cat-5: #6fe2a3;
+  --cat-6: #6fcbe2;
+}
+html[data-palette="wine"][data-theme="light"] {
+  --bg: #fff0dc;
+  --surface: #f8e5cc;
+  --line: #ecd4b6;
+  --line-2: #d9b895;
+  --fg: #2a0507;
+  --muted: #5b3b38;
+  --subtle: #7b5e58;
+  --main: #790b13;
+  --on-main: #ffffff;
+  --secondary: #a84324;
+  --accent: #935610;
+  --block: #790b13;
+  --cat-1: #b2242b;
+  --cat-2: #8c581d;
+  --cat-3: #7f611a;
+  --cat-4: #556e17;
+  --cat-5: #177240;
+  --cat-6: #176f72;
+}
+html[data-palette="sage"][data-theme="dark"] {
+  --bg: #131912;
+  --surface: #192118;
+  --line: #273226;
+  --line-2: #394836;
+  --fg: #e5e8ce;
+  --muted: #b5b8a3;
+  --subtle: #868b79;
+  --main: #789575;
+  --on-main: #131912;
+  --secondary: #ccd19e;
+  --accent: #d8ab79;
+  --block: #789575;
+  --cat-1: #7be26f;
+  --cat-2: #e2ac6f;
+  --cat-3: #6fe2b9;
+  --cat-4: #c1e26f;
+  --cat-5: #a073e2;
+  --cat-6: #6fdee2;
+}
+html[data-palette="sage"][data-theme="light"] {
+  --bg: #e5e8ce;
+  --surface: #dbdfc1;
+  --line: #c8cfae;
+  --line-2: #a9b693;
+  --fg: #17200f;
+  --muted: #363e2c;
+  --subtle: #59604c;
+  --main: #436440;
+  --on-main: #ffffff;
+  --secondary: #546336;
+  --accent: #8a4f28;
+  --block: #789575;
+  --cat-1: #1e6a16;
+  --cat-2: #904b1d;
+  --cat-3: #166a4c;
+  --cat-4: #566114;
+  --cat-5: #5d24b2;
+  --cat-6: #15665e;
+}
+html[data-palette="ember"][data-theme="dark"] {
   --bg: #0f0d0b;
   --surface: #171411;
   --line: #27221c;
@@ -252,7 +334,8 @@ html[data-palette="plum"][data-theme="light"] {
   --cat-5: #6a6716;
   --cat-6: #2448b2;
 }
-html[data-palette="tide"][data-theme="dark"] {
+html[data-palette="tide"][data-theme="dark"],
+:root {
   --bg: #080d0e;
   --surface: #0e1516;
   --line: #1a2527;
@@ -293,6 +376,7 @@ html[data-palette="tide"][data-theme="light"] {
 
 /* ---------- Theme-level values derived from the palette (work for every palette) ---------- */
 html {
+  --block: var(--main); /* large decorative fills; wine and sage override it with their exact brand colour */
   --outline: color-mix(in srgb, var(--fg) 9%, transparent);
   --hover-wash: color-mix(in srgb, var(--main) 8%, transparent);
   --sheet-shadow: 0 -30px 80px rgb(0 0 0 / 0.55);
@@ -374,6 +458,35 @@ html[data-intro="hold"] .rv:not(.rv-free) { animation-play-state: paused; }
 .hero-content { transform: translate3d(0, calc(var(--p) * -56px), 0); }
 .hero-dim { opacity: calc(var(--p) * var(--dim-max)); }
 
+/* ---------- Hero image layouts (trial): box (original) · arch · circle · split ---------- */
+.portrait-cut { display: none; position: relative; width: min(300px, 100%); aspect-ratio: 664 / 812; }
+html:is([data-hero="arch"], [data-hero="circle"], [data-hero="split"]) .portrait-box { display: none; }
+html:is([data-hero="arch"], [data-hero="circle"], [data-hero="split"]) .portrait-cut { display: block; }
+.portrait-shape { position: absolute; background: var(--block); }
+/* arch: head breaks out of the top of the shape */
+html[data-hero="arch"] .portrait-shape,
+html[data-hero="split"] .portrait-shape { inset: 22% 4% 0; border-radius: 999px 999px 0 0; }
+html[data-hero="circle"] .portrait-shape { left: 0; right: 0; bottom: 0; aspect-ratio: 1; border-radius: 50%; }
+
+/* split on phones: a full-bleed colour band that sits on the hero's bottom edge */
+@media (max-width: 767px) {
+  html[data-hero="split"] .hero-portrait { margin: 0 -1.5rem -4rem; padding-top: 2rem; background: var(--block); }
+  html[data-hero="split"] .portrait-shape { display: none; }
+}
+@media (min-width: 768px) {
+  html[data-hero="arch"] .portrait-cut { width: min(420px, 100%); }
+  /* circle + split leave the grid and stand on the bottom edge of the hero */
+  html:is([data-hero="circle"], [data-hero="split"]) .hero-content { position: static; transform: none; will-change: auto; }
+  html:is([data-hero="circle"], [data-hero="split"]) .hero-portrait {
+    position: absolute; top: 0; bottom: 0; right: 0; width: 50%;
+    align-items: flex-end; justify-content: center;
+  }
+  html[data-hero="circle"] .portrait-cut { width: min(88%, 70vh); }
+  html[data-hero="split"] .hero-portrait { background: var(--block); }
+  html[data-hero="split"] .portrait-cut { width: min(100%, 74vh); }
+  html[data-hero="split"] .portrait-shape { display: none; }
+}
+
 /* ---------- Glass shatter intro ---------- */
 .intro-veil { display: none; }
 html[data-intro="hold"] .intro-veil { display: block; }
@@ -404,7 +517,7 @@ html[data-shards] .intro-veil { display: none; }
 .intro-veil .glass-etch { position: absolute; display: grid; place-content: center; justify-items: center; gap: 14px; }
 .glass-etch span {
   font-family: var(--font-serif);
-  font-style: italic;
+  font-weight: 700;
   font-size: clamp(88px, 16vw, 200px);
   line-height: 1;
   color: color-mix(in srgb, var(--fg) 8%, transparent);

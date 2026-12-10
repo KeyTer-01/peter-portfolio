@@ -1,22 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { Geist_Mono, Orbitron } from "next/font/google";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/effects/SmoothScroll";
 import GlassShatterIntro from "@/components/effects/GlassShatterIntro";
+import CompareBar from "@/components/ui/CompareBar";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const display = Instrument_Serif({
+const display = Orbitron({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-const sans = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-instrument-sans",
+  variable: "--font-orbitron",
   display: "swap",
 });
 const mono = Geist_Mono({
@@ -40,20 +34,20 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f0e6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f0d0b" },
+    { media: "(prefers-color-scheme: light)", color: "#eff5f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#080d0e" },
   ],
   colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${mono.variable}`} data-hero="circle" suppressHydrationWarning>
       <head>
         {/* Runs before first paint: theme + palette (stored choice, ?theme= / ?palette= override, else system). */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var d=document.documentElement,q=location.search,m=q.match(/[?&]theme=(light|dark)/),p=q.match(/[?&]palette=(ember|cobalt|moss|plum|tide)/),t=m?m[1]:localStorage.getItem("pb-theme"),l=p?p[1]:localStorage.getItem("pb-palette");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";if(!/^(ember|cobalt|moss|plum|tide)$/.test(l))l="ember";d.dataset.theme=t;d.dataset.palette=l}catch(e){}`,
+            __html: `try{var d=document.documentElement,q=location.search,m=q.match(/[?&]theme=(light|dark)/),p=q.match(/[?&]palette=(wine|sage|ember|cobalt|moss|plum|tide)/),t=m?m[1]:localStorage.getItem("pb-theme"),l=p?p[1]:localStorage.getItem("pb-palette");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";if(!/^(wine|sage|ember|cobalt|moss|plum|tide)$/.test(l))l="tide";d.dataset.theme=t;d.dataset.palette=l;var h=q.match(/[?&]hero=(box|arch|circle|split)/);h=h?h[1]:localStorage.getItem("pb-hero");d.dataset.hero=/^(box|arch|circle|split)$/.test(h)?h:"circle"}catch(e){}`,
           }}
         />
         {/* Runs before first paint: first visit this session + motion allowed → hold the hero reveal behind the glass.
@@ -84,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        {process.env.NODE_ENV !== "production" && <CompareBar />}
       </body>
     </html>
   );
